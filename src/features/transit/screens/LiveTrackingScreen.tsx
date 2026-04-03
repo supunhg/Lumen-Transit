@@ -14,6 +14,7 @@ export function LiveTrackingScreen({ onConfirm }: LiveTrackingScreenProps) {
 
   return (
     <ScreenShell
+      subtitle={route.corridorName}
       title={`Bus ${route.code} is approaching`}
       footer={<Button label="Keep Waiting" onPress={onConfirm} />}
     >

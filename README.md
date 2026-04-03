@@ -1,6 +1,6 @@
 # Lumen Transit
 
-Production-quality Expo Router prototype for Colombo bus commuters. The app is designed around one decision: should the commuter wait for the bus or switch to a faster alternative.
+Lumen Transit is a commuter intelligence app for Colombo bus users. It helps riders judge confidence, compare waiting versus switching, monitor route conditions, and plan departures with less uncertainty.
 
 ## Stack
 
@@ -8,7 +8,7 @@ Production-quality Expo Router prototype for Colombo bus commuters. The app is d
 - Expo Router
 - NativeWind
 - React Native Reanimated
-- Local deterministic simulation engine
+- Local transit simulation layer with deterministic presets
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Production-quality Expo Router prototype for Colombo bus commuters. The app is d
 npm install
 ```
 
-2. Start the Expo dev server:
+2. Start the Expo development server:
 
 ```bash
 npx expo start
@@ -26,27 +26,67 @@ npx expo start
 
 3. Open the app in Expo Go on a device.
 
-- Use `npx expo start --tunnel` if LAN discovery is unreliable.
-- `npm test` runs the unit and flow tests.
+- Use `npx expo start --tunnel` if local discovery is unreliable.
+- `npm test -- --runInBand` runs the current unit and flow tests.
+
+## App sections
+
+- `Home`
+  - dashboard
+  - route overview
+  - decision flow
+  - live tracking
+  - alternatives
+  - outcome
+- `Trips`
+  - saved routes
+  - trip history
+  - commute insights
+  - trip planner
+- `Alerts`
+  - alert center
+  - alert detail
+  - alert preferences
+- `Profile`
+  - profile overview
+  - travel preferences
+  - settings
+- `Onboarding`
+  - welcome
+  - commuter profile
+  - preferred routes
+  - travel style
 
 ## Project structure
 
 ```text
 app/
+  (tabs)/
+    home/
+    trips/
+    alerts/
+    profile/
+  onboarding.tsx
 src/components/ui/
-src/design/
 src/features/transit/
+src/features/trips/
+src/features/alerts/
+src/features/profile/
+src/features/onboarding/
+src/design/
 src/types/
 src/utils/
 __tests__/
 ```
 
-## Demo flow
+## Implementation notes
 
-- Home -> Route Overview -> Decision
-- Decision -> Wait for Bus -> Live Tracking -> Outcome
-- Decision -> See Alternatives -> Alternatives -> Outcome
+- The navigation is organized around Expo Router tabs with nested stacks in each section.
+- The transit engine powers the core decision flow plus saved routes, alerts, trip history, planner suggestions, and weekly insights from the same route/scenario inputs.
+- User preferences such as commuter profile, decision style, max wait, alert routes, and fallback ride are stored locally in context.
 
-## Simulation notes
+## Future API integration
 
-The mock engine combines route baselines with scenario factors for time of day, traffic, weather, crowding, bus delay, and ride demand. Scenario switching is intentionally subtle through the in-app `Demo` chip so the prototype remains commuter-first during a presentation.
+- Replace scenario presets with live route predictions, ride ETA quotes, and disruption feeds while keeping the existing engine interfaces as the app-facing contract.
+- Move user preferences and trip history from local context into a backend or device persistence layer.
+- Swap alert generation with real corridor incident, weather, and confidence signals without changing the surrounding screen structure.

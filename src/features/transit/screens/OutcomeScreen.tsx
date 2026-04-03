@@ -1,11 +1,10 @@
-import { Text } from "react-native";
-
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { InfoRow } from "@/components/ui/InfoRow";
 import { ScreenShell } from "@/components/ui/ScreenShell";
 import { OutcomePanel } from "@/features/transit/components/OutcomePanel";
 import { useTransitJourney } from "@/features/transit/hooks/useTransitJourney";
-import { formatMinutes } from "@/utils/format";
+import { formatCurrency, formatMinutes } from "@/utils/format";
 
 interface OutcomeScreenProps {
   onRestart: () => void;
@@ -26,16 +25,13 @@ export function OutcomeScreen({ onRestart }: OutcomeScreenProps) {
       footer={<Button label="Back to Home" onPress={onRestart} />}
     >
       <OutcomePanel eta={eta} headline={headline} />
-      <Card className="gap-3">
-        <Text className="text-[12px] font-semibold uppercase tracking-[0.8px] text-muted">
-          {mode === "wait" ? "Route" : "Ride"}
-        </Text>
-        <Text className="text-[24px] font-bold text-ink">
-          {mode === "wait" ? `Route ${route.code}` : selectedAlternative?.name ?? "Ride confirmed"}
-        </Text>
-        <Text className="text-[15px] text-muted">
-          {mode === "wait" ? route.destination : "Pickup confirmed"}
-        </Text>
+      <Card className="gap-4 p-5">
+        <InfoRow label="Route" value={route.label} />
+        <InfoRow label="Choice" value={mode === "wait" ? "Waited for Bus" : selectedAlternative?.name ?? "Ride booked"} />
+        <InfoRow
+          label="Cost"
+          value={mode === "wait" ? formatCurrency(route.baseFare) : formatCurrency(selectedAlternative?.cost ?? routeSnapshot.alternatives[0].cost)}
+        />
       </Card>
     </ScreenShell>
   );

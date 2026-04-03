@@ -2,6 +2,7 @@ import { View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { InfoRow } from "@/components/ui/InfoRow";
 import { ScreenShell } from "@/components/ui/ScreenShell";
 import { SkeletonBlock } from "@/components/ui/SkeletonBlock";
 import { DetailStatCard } from "@/features/transit/components/DetailStatCard";
@@ -19,6 +20,7 @@ export function RouteOverviewScreen({ onViewDecision }: RouteOverviewScreenProps
 
   return (
     <ScreenShell
+      subtitle={route.corridorName}
       title={`Route ${route.code} -> ${route.destination}`}
       footer={<Button label="View Decision" onPress={onViewDecision} />}
     >
@@ -41,17 +43,14 @@ export function RouteOverviewScreen({ onViewDecision }: RouteOverviewScreenProps
         <>
           <RouteHeroCard snapshot={routeSnapshot} />
           <View className="flex-row gap-3">
-            <DetailStatCard
-              label="Typical range"
-              tone="primary"
-              value={routeSnapshot.typicalRangeLabel}
-            />
-            <DetailStatCard
-              label="Crowd"
-              tone={routeSnapshot.crowdTone}
-              value={routeSnapshot.crowdStatus}
-            />
+            <DetailStatCard label="Typical range" tone="primary" value={routeSnapshot.typicalRangeLabel} />
+            <DetailStatCard label="Crowd" tone={routeSnapshot.crowdTone} value={routeSnapshot.crowdStatus} />
           </View>
+          <Card className="gap-4 p-5">
+            <InfoRow label="Corridor health" value={routeSnapshot.corridorHealth} />
+            <InfoRow label="Live status" value={routeSnapshot.trackingStatus} />
+            <InfoRow label="Best departure" value={routeSnapshot.departureWindow} />
+          </Card>
         </>
       )}
     </ScreenShell>

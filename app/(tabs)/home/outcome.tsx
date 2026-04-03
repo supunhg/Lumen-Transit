@@ -10,7 +10,7 @@ export default function OutcomeRoute() {
     <OutcomeScreen
       onRestart={() => {
         resetJourney();
-        router.replace("/");
+        router.replace("/(tabs)/home");
       }}
     />
   );

@@ -8,11 +8,11 @@ export default function DecisionRoute() {
 
   return (
     <DecisionScreen
-      onSeeAlternatives={() => router.push("/alternatives")}
+      onSeeAlternatives={() => router.push("/(tabs)/home/alternatives")}
       onWait={() => {
         selectAlternative(null);
         setJourneyMode("wait");
-        router.push("/tracking");
+        router.push("/(tabs)/home/tracking");
       }}
     />
   );

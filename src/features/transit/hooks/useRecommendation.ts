@@ -1,8 +1,7 @@
-import { buildRecommendation } from "@/features/transit/simulation/engine";
 import { useTransitJourney } from "@/features/transit/hooks/useTransitJourney";
 
 export function useRecommendation() {
-  const { route, scenario, routeSnapshot } = useTransitJourney();
+  const { appSnapshot } = useTransitJourney();
 
-  return buildRecommendation(routeSnapshot, route, scenario);
+  return appSnapshot.recommendation;
 }

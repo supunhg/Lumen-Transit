@@ -1,7 +1,13 @@
-import { router } from "expo-router";
+import { Redirect } from "expo-router";
 
-import { HomeScreen } from "@/features/transit/screens/HomeScreen";
+import { useTransitContext } from "@/features/transit/context/TransitProvider";
 
-export default function HomeRoute() {
-  return <HomeScreen onCheckRoute={() => router.push("/route-overview")} />;
+export default function IndexRoute() {
+  const { hasCompletedOnboarding } = useTransitContext();
+
+  if (!hasCompletedOnboarding) {
+    return <Redirect href="/onboarding" />;
+  }
+
+  return <Redirect href="/(tabs)/home" />;
 }

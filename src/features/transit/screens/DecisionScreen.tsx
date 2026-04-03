@@ -2,6 +2,7 @@ import { View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { InfoRow } from "@/components/ui/InfoRow";
 import { ScreenShell } from "@/components/ui/ScreenShell";
 import { SkeletonBlock } from "@/components/ui/SkeletonBlock";
 import { DecisionComparisonCard } from "@/features/transit/components/DecisionComparisonCard";
@@ -17,7 +18,7 @@ interface DecisionScreenProps {
 }
 
 export function DecisionScreen({ onWait, onSeeAlternatives }: DecisionScreenProps) {
-  const { routeSnapshot } = useTransitJourney();
+  const { routeSnapshot, appSnapshot, preferredFallbackRide, maxAcceptableWait } = useTransitJourney();
   const recommendation = useRecommendation();
   const loading = useReadyDelay();
 
@@ -56,6 +57,23 @@ export function DecisionScreen({ onWait, onSeeAlternatives }: DecisionScreenProp
             title="Take Tuk"
           />
           <RecommendationCard recommendation={recommendation} />
+          <Card className="gap-4 p-5">
+            <InfoRow label="Best departure" value={appSnapshot.departureRecommendation.suggestedDepartureLabel} />
+            <InfoRow
+              label="Max wait"
+              value={formatMinutes(maxAcceptableWait)}
+            />
+            <InfoRow
+              label="Fallback ride"
+              value={
+                preferredFallbackRide === "pickme"
+                  ? "PickMe"
+                  : preferredFallbackRide === "uber"
+                    ? "Uber"
+                    : "Tuk"
+              }
+            />
+          </Card>
         </>
       )}
     </ScreenShell>
