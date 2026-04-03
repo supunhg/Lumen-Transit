@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f4f7fb;
+  --canvas-soft: #eaf1f8;
+  --surface: #ffffff;
+  --primary: #1746a2;
+  --primary-soft: #e7effc;
+  --ink: #14213d;
+  --muted: #5d6b82;
+  --border: #d9e3f0;
+  --success: #1f9d67;
+  --warning: #d8a317;
+  --danger: #d9534f;
+}

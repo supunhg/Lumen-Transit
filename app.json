@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Lumen Transit",
+    "slug": "lumen-transit",
+    "scheme": "lumen-transit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
